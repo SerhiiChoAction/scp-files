@@ -15,21 +15,21 @@ runs:
         IFS=' ' read -ra lines <<< "${{ inputs.files }}"
         echo "${lines[0]}"
 
-    - name: Transfer files
-      run: |
-        for item in "${DEPLOY_FILES[@]}"; do
-            file=$(awk -F: '{ print $1 }' <<< "$item")
-            dest=$(awk -F: '{ print $2 }' <<< "$item")
-
-            echo "⌛ Transfering $file..."
-
-            host="${{ inputs.host-user }}@${{ inputs.host-ip }}"
-
-            if [[ "${{ input.ssh-key-path }}" == "" ]]; then
-              scp $file "$host:$dest"
-            else
-              scp -i "${{ input.ssh-key-path }}" $file "$host:$dest"
-            fi
-        done
-
-        echo "✅ Files are transfered!"
+    # - name: Transfer files
+    #   run: |
+    #     for item in "${DEPLOY_FILES[@]}"; do
+    #         file=$(awk -F: '{ print $1 }' <<< "$item")
+    #         dest=$(awk -F: '{ print $2 }' <<< "$item")
+    #
+    #         echo "⌛ Transfering $file..."
+    #
+    #         host="${{ inputs.host-user }}@${{ inputs.host-ip }}"
+    #
+    #         if [[ "${{ input.ssh-key-path }}" == "" ]]; then
+    #           scp $file "$host:$dest"
+    #         else
+    #           scp -i "${{ input.ssh-key-path }}" $file "$host:$dest"
+    #         fi
+    #     done
+    #
+    #     echo "✅ Files are transfered!"
