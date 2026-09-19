@@ -12,7 +12,7 @@ inputs:
   host-ip:
     required: false
     description: >
-      Optional. Destination server host IP address. Example: 233.24.52.14.
+      Optional. Destination server host IP address or domain. Example: 233.24.52.14.
       If host-ip is not used, only the username will be used for SSH.
 
   ssh-key-path:
