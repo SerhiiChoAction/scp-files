@@ -2,12 +2,10 @@ name: SCP Files
 description: Forgejo composite action to secure-copy files using scp
 inputs:
   host-user:
-    required: true
     description: >
       Required. Destination server username. <username>@<ip>
 
   files:
-    required: true
     description: >
       Required. The list of files that need to be copied to the host destination server.
 
@@ -42,10 +40,10 @@ runs:
               host="${{ inputs.host-user }}@${{ inputs.host-ip }}"
             fi
 
-            if [[ "${{ input.ssh-key-path }}" == "" ]]; then
+            if [[ "${{ inputs.ssh-key-path }}" == "" ]]; then
               scp $file "$host:$dest"
             else
-              scp -i "${{ input.ssh-key-path }}" $file "$host:$dest"
+              scp -i "${{ inputs.ssh-key-path }}" $file "$host:$dest"
             fi
         done
 
