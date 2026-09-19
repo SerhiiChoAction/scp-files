@@ -1,11 +1,27 @@
-name: "SCP Files"
-description: "Forgejo composite action to secure-copy files using scp"
+name: SCP Files
+description: Forgejo composite action to secure-copy files using scp
 inputs:
-  ssh-key-path:
-    description: "Optional. The path to SSH key that will be used to transfer files. If not provided, scp will search for keys in ~/.ssh directory for names like id_rsa, id_ed25519, etc."
+  host-user:
+    required: true
+    description: >
+      Required. Destination server username. <username>@<ip>
 
   files:
-    description: ""
+    required: true
+    description: >
+      Required. The list of files that need to be copied to the host destination server.
+
+  host-ip:
+    required: false
+    description: >
+      Optional. Destination server host IP address. Example: 233.24.52.14.
+      If host-ip is not used, only the username will be used for SSH.
+
+  ssh-key-path:
+    required: false
+    description: >
+      Optional. The path to SSH key that will be used to transfer files.
+      If not provided, scp will search for keys in ~/.ssh directory for names like id_rsa, id_ed25519, etc.
 
 runs:
   using: composite
@@ -20,7 +36,11 @@ runs:
 
             echo "⌛ Transfering $file..."
 
-            host="${{ inputs.host-user }}@${{ inputs.host-ip }}"
+            if [[ "${{ inputs.host-ip }}" == "" ]]; then
+              host="${{ inputs.host-user }}"
+            else
+              host="${{ inputs.host-user }}@${{ inputs.host-ip }}"
+            fi
 
             if [[ "${{ input.ssh-key-path }}" == "" ]]; then
               scp $file "$host:$dest"
