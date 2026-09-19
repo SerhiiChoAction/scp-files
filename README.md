@@ -29,7 +29,7 @@ jobs:
           host-key: ${{ secrets.HOST_PRIVATE_SSH_KEY }}
 
       - name: SCP files
-        uses: https://codeberg.org/act/scp-files@master
+        uses: https://codeberg.org/act/scp-files@v1
         with:
           host-user: ${{ secrets.HOST_USER }}
           host-ip: ${{ secrets.HOST_IP }}
