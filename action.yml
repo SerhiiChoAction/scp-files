@@ -45,6 +45,6 @@ runs:
             else
               scp -i "${{ inputs.ssh-key-path }}" $file "$host:$dest"
             fi
-        done
 
-        echo "✅ Files are transfered!"
+            echo "✅ File has been transfered!"
+        done
