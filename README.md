@@ -1,12 +1,11 @@
 # Secure Copy Files with SSH
 
-Forgejo composite action to secure-copy files using scp.
+Composite action to secure-copy files using scp.
 
 ## Usage Example
 
 ```yml
 name: Deploy
-enable-email-notifications: true
 
 on:
   push:
@@ -15,21 +14,21 @@ on:
 jobs:
   deploy:
     name: Deploy
-    runs-on: debian13-podman
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
       - name: Create SSH key
-        uses: https://codeberg.org/act/ssh-auth@v1
+        uses: SerhiiChoAction/ssh-auth@v1
         with:
           host-user: ${{ secrets.HOST_USER }}
           host-ip: ${{ secrets.HOST_IP }}
           host-key: ${{ secrets.HOST_PRIVATE_SSH_KEY }}
 
       - name: SCP files
-        uses: https://codeberg.org/act/scp-files@v1
+        uses: SerhiiChoAction/scp-files@v1
         with:
           host-user: ${{ secrets.HOST_USER }}
           host-ip: ${{ secrets.HOST_IP }}

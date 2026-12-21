@@ -1,5 +1,5 @@
 name: SCP Files
-description: Forgejo composite action to secure-copy files using scp
+description: Composite action to secure-copy files using scp
 inputs:
   host-user:
     description: >
@@ -25,6 +25,7 @@ runs:
   using: composite
   steps:
     - name: Transfer files
+      shell: bash
       run: |
         IFS=' ' read -ra lines <<< "${{ inputs.files }}"
 
